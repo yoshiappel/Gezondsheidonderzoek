@@ -45,6 +45,7 @@
             label1 = new Label();
             tabPage4 = new TabPage();
             dataGridView1 = new DataGridView();
+            Verwijder_btn = new Button();
             tabControl1.SuspendLayout();
             tabPage2.SuspendLayout();
             tabPage4.SuspendLayout();
@@ -195,9 +196,10 @@
             label3.Font = new Font("Segoe UI", 8F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label3.Location = new Point(77, 191);
             label3.Name = "label3";
-            label3.Size = new Size(118, 21);
+            label3.Size = new Size(197, 21);
             label3.TabIndex = 3;
-            label3.Text = "Wat is je naam?";
+            label3.Text = "Hoe vaak sport je per week";
+            label3.Click += label3_Click;
             // 
             // textBox1
             // 
@@ -206,6 +208,7 @@
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(422, 29);
             textBox1.TabIndex = 2;
+            textBox1.TextChanged += textBox1_TextChanged_1;
             // 
             // label2
             // 
@@ -244,14 +247,25 @@
             dataGridView1.Location = new Point(6, 6);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 62;
-            dataGridView1.Size = new Size(360, 225);
+            dataGridView1.Size = new Size(839, 378);
             dataGridView1.TabIndex = 0;
+            // 
+            // Verwijder_btn
+            // 
+            Verwijder_btn.Location = new Point(622, 4);
+            Verwijder_btn.Name = "Verwijder_btn";
+            Verwijder_btn.Size = new Size(112, 34);
+            Verwijder_btn.TabIndex = 1;
+            Verwijder_btn.Text = "Verwijder";
+            Verwijder_btn.UseVisualStyleBackColor = true;
+            Verwijder_btn.Click += Verwijder_btn_Click;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(933, 511);
+            Controls.Add(Verwijder_btn);
             Controls.Add(tabControl1);
             Name = "Form1";
             Text = "Leefstijl onderzoek";
@@ -282,5 +296,6 @@
         private RadioButton radioButton3;
         private TabPage tabPage4;
         private DataGridView dataGridView1;
+        private Button Verwijder_btn;
     }
 }
