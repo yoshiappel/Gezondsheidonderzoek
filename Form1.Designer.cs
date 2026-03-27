@@ -46,6 +46,7 @@
             tabPage4 = new TabPage();
             dataGridView1 = new DataGridView();
             Verwijder_btn = new Button();
+            button2 = new Button();
             tabControl1.SuspendLayout();
             tabPage2.SuspendLayout();
             tabPage4.SuspendLayout();
@@ -62,6 +63,8 @@
             tabControl1.SelectedIndex = 0;
             tabControl1.Size = new Size(859, 428);
             tabControl1.TabIndex = 0;
+            tabControl1.SelectedIndexChanged += tabControl1_SelectedIndexChanged;
+            tabControl1.Click += tabControl1_Click;
             // 
             // tabPage1
             // 
@@ -106,6 +109,7 @@
             radioButton4.TabStop = true;
             radioButton4.Text = "> 3";
             radioButton4.UseVisualStyleBackColor = true;
+            radioButton4.CheckedChanged += radioButton4_CheckedChanged;
             // 
             // radioButton3
             // 
@@ -131,6 +135,7 @@
             radioButton2.TabStop = true;
             radioButton2.Text = "2";
             radioButton2.UseVisualStyleBackColor = true;
+            radioButton2.CheckedChanged += radioButton2_CheckedChanged;
             // 
             // radioButton1
             // 
@@ -174,6 +179,7 @@
             // 
             comboBox1.Font = new Font("Segoe UI", 8F, FontStyle.Regular, GraphicsUnit.Point, 0);
             comboBox1.FormattingEnabled = true;
+            comboBox1.Items.AddRange(new object[] { "Niet", "1 keer", "2 keer", "3 keer", "meer dan 3" });
             comboBox1.Location = new Point(342, 191);
             comboBox1.Name = "comboBox1";
             comboBox1.Size = new Size(422, 29);
@@ -252,7 +258,7 @@
             // 
             // Verwijder_btn
             // 
-            Verwijder_btn.Location = new Point(622, 4);
+            Verwijder_btn.Location = new Point(779, 4);
             Verwijder_btn.Name = "Verwijder_btn";
             Verwijder_btn.Size = new Size(112, 34);
             Verwijder_btn.TabIndex = 1;
@@ -260,15 +266,27 @@
             Verwijder_btn.UseVisualStyleBackColor = true;
             Verwijder_btn.Click += Verwijder_btn_Click;
             // 
+            // button2
+            // 
+            button2.Location = new Point(36, 4);
+            button2.Name = "button2";
+            button2.Size = new Size(112, 34);
+            button2.TabIndex = 2;
+            button2.Text = "Sluit af";
+            button2.UseVisualStyleBackColor = true;
+            button2.Click += button2_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(933, 511);
+            Controls.Add(button2);
             Controls.Add(Verwijder_btn);
             Controls.Add(tabControl1);
             Name = "Form1";
             Text = "Leefstijl onderzoek";
+            ResizeBegin += Form1_ResizeBegin;
             tabControl1.ResumeLayout(false);
             tabPage2.ResumeLayout(false);
             tabPage2.PerformLayout();
@@ -297,5 +315,6 @@
         private TabPage tabPage4;
         private DataGridView dataGridView1;
         private Button Verwijder_btn;
+        private Button button2;
     }
 }
