@@ -30,6 +30,7 @@
         {
             tabControl1 = new TabControl();
             tabPage1 = new TabPage();
+            resizeImage = new PictureBox();
             tabPage2 = new TabPage();
             radioButton4 = new RadioButton();
             radioButton3 = new RadioButton();
@@ -47,7 +48,10 @@
             dataGridView1 = new DataGridView();
             Verwijder_btn = new Button();
             button2 = new Button();
+            tabPage3 = new TabPage();
             tabControl1.SuspendLayout();
+            tabPage1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)resizeImage).BeginInit();
             tabPage2.SuspendLayout();
             tabPage4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
@@ -58,16 +62,17 @@
             tabControl1.Controls.Add(tabPage1);
             tabControl1.Controls.Add(tabPage2);
             tabControl1.Controls.Add(tabPage4);
+            tabControl1.Controls.Add(tabPage3);
             tabControl1.Location = new Point(32, 44);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
             tabControl1.Size = new Size(859, 428);
             tabControl1.TabIndex = 0;
-            tabControl1.SelectedIndexChanged += tabControl1_SelectedIndexChanged;
             tabControl1.Click += tabControl1_Click;
             // 
             // tabPage1
             // 
+            tabPage1.Controls.Add(resizeImage);
             tabPage1.Location = new Point(4, 34);
             tabPage1.Name = "tabPage1";
             tabPage1.Padding = new Padding(3);
@@ -75,6 +80,14 @@
             tabPage1.TabIndex = 0;
             tabPage1.Text = "overzicht";
             tabPage1.UseVisualStyleBackColor = true;
+            // 
+            // resizeImage
+            // 
+            resizeImage.Location = new Point(-4, 0);
+            resizeImage.Name = "resizeImage";
+            resizeImage.Size = new Size(855, 387);
+            resizeImage.TabIndex = 3;
+            resizeImage.TabStop = false;
             // 
             // tabPage2
             // 
@@ -194,7 +207,6 @@
             label4.Size = new Size(204, 21);
             label4.TabIndex = 5;
             label4.Text = "Hoeveel fruit eet jij per dag?";
-            label4.Click += label4_Click;
             // 
             // label3
             // 
@@ -205,7 +217,6 @@
             label3.Size = new Size(197, 21);
             label3.TabIndex = 3;
             label3.Text = "Hoe vaak sport je per week";
-            label3.Click += label3_Click;
             // 
             // textBox1
             // 
@@ -214,7 +225,6 @@
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(422, 29);
             textBox1.TabIndex = 2;
-            textBox1.TextChanged += textBox1_TextChanged_1;
             // 
             // label2
             // 
@@ -245,7 +255,6 @@
             tabPage4.TabIndex = 2;
             tabPage4.Text = "Lijst";
             tabPage4.UseVisualStyleBackColor = true;
-            tabPage4.Click += tabPage4_Click;
             // 
             // dataGridView1
             // 
@@ -258,7 +267,7 @@
             // 
             // Verwijder_btn
             // 
-            Verwijder_btn.Location = new Point(779, 4);
+            Verwijder_btn.Location = new Point(150, 4);
             Verwijder_btn.Name = "Verwijder_btn";
             Verwijder_btn.Size = new Size(112, 34);
             Verwijder_btn.TabIndex = 1;
@@ -268,13 +277,23 @@
             // 
             // button2
             // 
-            button2.Location = new Point(36, 4);
+            button2.Location = new Point(32, 4);
             button2.Name = "button2";
             button2.Size = new Size(112, 34);
             button2.TabIndex = 2;
             button2.Text = "Sluit af";
             button2.UseVisualStyleBackColor = true;
             button2.Click += button2_Click;
+            // 
+            // tabPage3
+            // 
+            tabPage3.Location = new Point(4, 34);
+            tabPage3.Name = "tabPage3";
+            tabPage3.Padding = new Padding(3);
+            tabPage3.Size = new Size(851, 390);
+            tabPage3.TabIndex = 3;
+            tabPage3.Text = "Grafiek";
+            tabPage3.UseVisualStyleBackColor = true;
             // 
             // Form1
             // 
@@ -288,6 +307,8 @@
             Text = "Leefstijl onderzoek";
             ResizeBegin += Form1_ResizeBegin;
             tabControl1.ResumeLayout(false);
+            tabPage1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)resizeImage).EndInit();
             tabPage2.ResumeLayout(false);
             tabPage2.PerformLayout();
             tabPage4.ResumeLayout(false);
@@ -316,5 +337,7 @@
         private DataGridView dataGridView1;
         private Button Verwijder_btn;
         private Button button2;
+        private PictureBox resizeImage;
+        private TabPage tabPage3;
     }
 }

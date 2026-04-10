@@ -1,11 +1,13 @@
 using Microsoft.Data.SqlClient;
 using System.Data;
+using System.Media;
 
 namespace Gezondsheidonderzoek
 {
     public partial class Form1 : Form
     {
         int aantalFruitPerDag;
+        private SoundPlayer player;
 
         private void LoadData()
         {
@@ -67,21 +69,10 @@ namespace Gezondsheidonderzoek
         {
             InitializeComponent();
             LoadData();
-        }
+            player = new SoundPlayer(Properties.Resources.skebob);
 
-        private void label4_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void textBox2_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void radioButton1_CheckedChanged(object sender, EventArgs e)
-        {
-
+            resizeImage.Image = Properties.Resources.goat;
+            resizeImage.Visible = false;
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -104,21 +95,6 @@ namespace Gezondsheidonderzoek
             aantalFruitPerDag = 3;
         }
 
-        private void tabPage4_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void textBox1_TextChanged_1(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label3_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void Verwijder_btn_Click(object sender, EventArgs e)
         {
             DeleteData();
@@ -127,11 +103,6 @@ namespace Gezondsheidonderzoek
         private void radioButton2_CheckedChanged(object sender, EventArgs e)
         {
             aantalFruitPerDag = 2;
-        }
-
-        private void tabControl1_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
         }
 
         private void radioButton4_CheckedChanged(object sender, EventArgs e)
@@ -160,7 +131,11 @@ namespace Gezondsheidonderzoek
 
         private void Form1_ResizeBegin(object sender, EventArgs e)
         {
-            Image image = Image.FromFile(@"C:\Users\pieter\Downloads\geit.png");
+            resizeImage.BringToFront();
+            resizeImage.Visible = true;
+
+            player.PlayLooping();
         }
+
     }
 }
