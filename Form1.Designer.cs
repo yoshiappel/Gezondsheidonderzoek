@@ -1,4 +1,6 @@
-﻿namespace Gezondsheidonderzoek
+﻿using System.Windows.Forms.DataVisualization.Charting;
+
+namespace Gezondsheidonderzoek
 {
     partial class Form1
     {
@@ -46,9 +48,10 @@
             label1 = new Label();
             tabPage4 = new TabPage();
             dataGridView1 = new DataGridView();
+            tabPage3 = new TabPage();
             Verwijder_btn = new Button();
             button2 = new Button();
-            tabPage3 = new TabPage();
+            tabPage5 = new TabPage();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)resizeImage).BeginInit();
@@ -63,6 +66,7 @@
             tabControl1.Controls.Add(tabPage2);
             tabControl1.Controls.Add(tabPage4);
             tabControl1.Controls.Add(tabPage3);
+            tabControl1.Controls.Add(tabPage5);
             tabControl1.Location = new Point(32, 44);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
@@ -265,6 +269,16 @@
             dataGridView1.Size = new Size(839, 378);
             dataGridView1.TabIndex = 0;
             // 
+            // tabPage3
+            // 
+            tabPage3.Location = new Point(4, 34);
+            tabPage3.Name = "tabPage3";
+            tabPage3.Padding = new Padding(3);
+            tabPage3.Size = new Size(851, 390);
+            tabPage3.TabIndex = 3;
+            tabPage3.Text = "Grafiek";
+            tabPage3.UseVisualStyleBackColor = true;
+            // 
             // Verwijder_btn
             // 
             Verwijder_btn.Location = new Point(150, 4);
@@ -285,15 +299,15 @@
             button2.UseVisualStyleBackColor = true;
             button2.Click += button2_Click;
             // 
-            // tabPage3
+            // tabPage5
             // 
-            tabPage3.Location = new Point(4, 34);
-            tabPage3.Name = "tabPage3";
-            tabPage3.Padding = new Padding(3);
-            tabPage3.Size = new Size(851, 390);
-            tabPage3.TabIndex = 3;
-            tabPage3.Text = "Grafiek";
-            tabPage3.UseVisualStyleBackColor = true;
+            tabPage5.Location = new Point(4, 34);
+            tabPage5.Name = "tabPage5";
+            tabPage5.Padding = new Padding(3);
+            tabPage5.Size = new Size(851, 390);
+            tabPage5.TabIndex = 4;
+            tabPage5.Text = "Grafiek 2";
+            tabPage5.UseVisualStyleBackColor = true;
             // 
             // Form1
             // 
@@ -339,5 +353,6 @@
         private Button button2;
         private PictureBox resizeImage;
         private TabPage tabPage3;
+        private TabPage tabPage5;
     }
 }
