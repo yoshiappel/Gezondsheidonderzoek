@@ -1,3 +1,4 @@
+using ClosedXML.Excel;
 using Microsoft.Data.SqlClient;
 using System.Data;
 using System.Media;
@@ -15,7 +16,68 @@ namespace Gezondsheidonderzoek
         Chart chartSport;
 
         Chart chartFruit1;
-        Chart chartSport1;
+
+        private string connectionString = @"Data Source=PIETER;Initial Catalog=Gezondheidsonderzoek;Trusted_Connection=Yes;TrustServerCertificate=true";
+
+        void Excel()
+        {
+            var data = new List<Gezond>();
+
+            using (var conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+
+                string query = "SELECT naam, aantal_fruit_per_dag, aantal_sport_per_week FROM dbo.gezond";
+
+                using (var cmd = new SqlCommand(query, conn))
+                using (var reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        data.Add(new Gezond
+                        {
+                            Naam = reader["naam"].ToString(),
+                            AantalFruitPerDag = Convert.ToInt32(reader["aantal_fruit_per_dag"]),
+                            AantalSportPerWeek = Convert.ToInt32(reader["aantal_sport_per_week"])
+                        });
+                    }
+                }
+            }
+
+            using (var workbook = new XLWorkbook())
+            {
+                var ws = workbook.Worksheets.Add("Gezond");
+
+                ws.Cell(1, 1).Value = "Naam";
+                ws.Cell(1, 2).Value = "Aantal fruit per dag";
+                ws.Cell(1, 3).Value = "Aantal sport per week";
+
+                for (int i = 0; i < data.Count; i++)
+                {
+                    ws.Cell(i + 2, 1).Value = data[i].Naam;
+                    ws.Cell(i + 2, 2).Value = data[i].AantalFruitPerDag;
+                    ws.Cell(i + 2, 3).Value = data[i].AantalSportPerWeek;
+                }
+
+                ws.Range(1, 1, 1, 3).Style.Font.Bold = true;
+                ws.Columns().AdjustToContents();
+
+
+                var dialog = new SaveFileDialog
+                {
+                    Title = "Save Excel File",
+                    Filter = "Excel Files (*.xlsx)|*.xlsx",
+                    FileName = "gezond_export.xlsx"
+                };
+
+                if (dialog.ShowDialog() == DialogResult.OK)
+                {
+                    var filePath = dialog.FileName;
+
+                    workbook.SaveAs(filePath);
+                }
+            }
+        }
 
         void LoadCharts()
         {
@@ -25,7 +87,7 @@ namespace Gezondsheidonderzoek
 
             chartFruit = new Chart();
             chartSport = new Chart();
-            
+
             chartFruit1 = new Chart();
 
             chartFruit.Dock = DockStyle.Fill;
@@ -49,8 +111,6 @@ namespace Gezondsheidonderzoek
 
         private void LoadData()
         {
-            string connectionString = @"Data Source=PIETER;Initial Catalog=Gezondheidsonderzoek;Trusted_Connection=Yes;TrustServerCertificate=true";
-
             string query = "SELECT * FROM dbo.Gezond";
 
             using (SqlConnection con = new SqlConnection(connectionString))
@@ -75,7 +135,6 @@ namespace Gezondsheidonderzoek
                 "meer dan 3" => 4,
                 _ => 0
             };
-            string connectionString = @"Data Source=PIETER;Initial Catalog=Gezondheidsonderzoek;Trusted_Connection=Yes;TrustServerCertificate=true";
 
             string query = "INSERT INTO dbo.Gezond (naam, aantal_fruit_per_dag, aantal_sport_per_week) VALUES (@naam, @aantalfruitperdag, @aantalsportperweek)";
 
@@ -98,7 +157,6 @@ namespace Gezondsheidonderzoek
 
         private void DeleteData()
         {
-            string connectionString = @"Data Source=PIETER;Initial Catalog=Gezondheidsonderzoek;Trusted_Connection=Yes;TrustServerCertificate=true";
             string query = "DELETE FROM dbo.Gezond";
             using (SqlConnection con = new SqlConnection(connectionString))
             {
@@ -188,7 +246,6 @@ namespace Gezondsheidonderzoek
 
         void ophalenCijfersUitDatabase()
         {
-            string connectionString = @"Data Source=PIETER;Initial Catalog=Gezondheidsonderzoek;Trusted_Connection=Yes;TrustServerCertificate=true";
 
             int totAantal = 0;
             int totAantalFruit = 0;
@@ -254,5 +311,16 @@ namespace Gezondsheidonderzoek
             chartSport.Titles.Add("Sport activiteiten");
             chartSport.Invalidate();
         }
+
+        private void exportBtn_Click(object sender, EventArgs e)
+        {
+            Excel();
+        }
+    }
+    public class Gezond
+    {
+        public string Naam { get; set; }
+        public int AantalFruitPerDag { get; set; }
+        public int AantalSportPerWeek { get; set; }
     }
 }

@@ -49,9 +49,10 @@ namespace Gezondsheidonderzoek
             tabPage4 = new TabPage();
             dataGridView1 = new DataGridView();
             tabPage3 = new TabPage();
+            tabPage5 = new TabPage();
             Verwijder_btn = new Button();
             button2 = new Button();
-            tabPage5 = new TabPage();
+            exportBtn = new Button();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)resizeImage).BeginInit();
@@ -279,6 +280,16 @@ namespace Gezondsheidonderzoek
             tabPage3.Text = "Grafiek";
             tabPage3.UseVisualStyleBackColor = true;
             // 
+            // tabPage5
+            // 
+            tabPage5.Location = new Point(4, 34);
+            tabPage5.Name = "tabPage5";
+            tabPage5.Padding = new Padding(3);
+            tabPage5.Size = new Size(851, 390);
+            tabPage5.TabIndex = 4;
+            tabPage5.Text = "Grafiek 2";
+            tabPage5.UseVisualStyleBackColor = true;
+            // 
             // Verwijder_btn
             // 
             Verwijder_btn.Location = new Point(150, 4);
@@ -299,21 +310,22 @@ namespace Gezondsheidonderzoek
             button2.UseVisualStyleBackColor = true;
             button2.Click += button2_Click;
             // 
-            // tabPage5
+            // exportBtn
             // 
-            tabPage5.Location = new Point(4, 34);
-            tabPage5.Name = "tabPage5";
-            tabPage5.Padding = new Padding(3);
-            tabPage5.Size = new Size(851, 390);
-            tabPage5.TabIndex = 4;
-            tabPage5.Text = "Grafiek 2";
-            tabPage5.UseVisualStyleBackColor = true;
+            exportBtn.Location = new Point(268, 4);
+            exportBtn.Name = "exportBtn";
+            exportBtn.Size = new Size(112, 34);
+            exportBtn.TabIndex = 3;
+            exportBtn.Text = "Export";
+            exportBtn.UseVisualStyleBackColor = true;
+            exportBtn.Click += exportBtn_Click;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(933, 511);
+            Controls.Add(exportBtn);
             Controls.Add(button2);
             Controls.Add(Verwijder_btn);
             Controls.Add(tabControl1);
@@ -354,5 +366,6 @@ namespace Gezondsheidonderzoek
         private PictureBox resizeImage;
         private TabPage tabPage3;
         private TabPage tabPage5;
+        private Button exportBtn;
     }
 }
